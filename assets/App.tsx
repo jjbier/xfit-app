@@ -1,12 +1,17 @@
-import { useState } from 'react'
-import './App.css'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router';
 
 const App = ()  => {
-  const [count, setCount] = useState(0)
+
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
 
   return (
     <>
-Holas que haces
+        <Outlet />
     </>
   )
 }
